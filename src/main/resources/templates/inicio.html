@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Spring Boot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3a 50%, #0d1b2a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: linear-gradient(90deg, #00d4ff 0%, #0099ff 50%, #7d2ae8 100%) !important;
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.3);
+            border-bottom: 3px solid #00d4ff;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5em;
+            margin-right: 30px;
+            background: linear-gradient(45deg, #00ff88, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+        
+        .navbar-nav .nav-link {
+            margin-left: 15px;
+            font-weight: 600;
+            color: #ffffff !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #00ff88 !important;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+        }
+        
+        .navbar-nav .nav-link.active {
+            border-bottom: 3px solid #00ff88;
+            color: #00ff88 !important;
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.8);
+        }
+        
+        .search-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .search-container input {
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            border: 2px solid #00d4ff;
+            background: rgba(0, 212, 255, 0.1);
+            color: #ffffff;
+            width: 150px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-container input::placeholder {
+            color: #00d4ff;
+        }
+        
+        .search-container input:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+            background: rgba(0, 255, 136, 0.1);
+        }
+        
+        .search-container button {
+            padding: 0.5rem 1.2rem;
+            background: linear-gradient(90deg, #00d4ff, #00ff88);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
+        }
+        
+        .search-container button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 255, 136, 0.6);
+        }
+        
+                .bienvenida {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2) 0%, rgba(125, 42, 232, 0.2) 100%);
+            border: 2px solid #00d4ff;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.2);
+        }
+        
+        .bienvenida h1 {
+            background: linear-gradient(90deg, #00ff88 0%, #00d4ff 50%, #ff006e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+            margin-bottom: 15px;
+            font-size: 2.5em;
+        }
+        
+        .bienvenida p {
+            background: linear-gradient(90deg, #ffb700 0%, #00d4ff 50%, #ff006e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        
+        .card-stats {
+            border: 2px solid #00d4ff;
+            border-radius: 15px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(125, 42, 232, 0.1) 100%);
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.15);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+        }
+        
+        .card-stats:hover {
+            transform: translateY(-10px);
+            border-color: #00ff88;
+            box-shadow: 0 12px 50px rgba(0, 255, 136, 0.3);
+        }
+        
+        .card-stats h3 {
+            background: linear-gradient(90deg, #ffb700 0%, #ff006e 50%, #00ff88 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+        
+        .card-stats .numero {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ff88, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+        
+        .btn-success {
+            background: linear-gradient(90deg, #00d4ff, #00ff88) !important;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+            color: #000 !important;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 255, 136, 0.5);
+            background: linear-gradient(90deg, #00ff88, #00d4ff) !important;
+        }
+        
+        .btn-info {
+            background: linear-gradient(90deg, #7d2ae8, #5865f2) !important;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(125, 42, 232, 0.3);
+            color: #fff !important;
+        }
+        
+        .btn-info:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(125, 42, 232, 0.5);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #ff006e, #fb5607) !important;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 0, 110, 0.3);
+            color: #fff !important;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(255, 0, 110, 0.5);
+        }
+        
+        h2 {
+            background: linear-gradient(90deg, #00d4ff 0%, #00ff88 50%, #ffb700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+        <span class="navbar-brand">Spring Boot</span>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="/">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/cursos">Gestión Cursos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/docentes">Gestión Docente</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/alumnos">Gestión Alumnos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/auditorias">🔐 Auditorías</a>
+                </li>
+            </ul>
+            <form class="search-container" method="get" action="/search">
+                <input type="text" placeholder="Buscar" name="buscar" class="form-control" style="width: 150px;">
+                <button type="submit">Búsqueda</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="bienvenida">
+        <h1>✨ ¡Bienvenido al Sistema de Gestión! ✨</h1>
+        <p>Administra cursos, docentes y alumnos de forma eficiente</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card card-stats">
+                <div class="card-body">
+                    <h3>📚 Cursos</h3>
+                    <div class="numero" th:text="${totalCursos}">0</div>
+                    <a href="/cursos" class="btn btn-success btn-sm mt-3">Ver Cursos</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card card-stats">
+                <div class="card-body">
+                    <h3>👨‍🏫 Docentes</h3>
+                    <div class="numero" th:text="${totalDocentes}">0</div>
+                    <a href="/docentes" class="btn btn-info btn-sm mt-3">Ver Docentes</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card card-stats">
+                <div class="card-body">
+                    <h3>👨‍🎓 Alumnos</h3>
+                    <div class="numero" th:text="${totalAlumnos}">0</div>
+                    <a href="/alumnos" class="btn btn-primary btn-sm mt-3">Ver Alumnos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <h2>⚡ Acciones Rápidas</h2>
+            <div class="d-grid gap-2 d-sm-flex">
+                <a href="/cursos/nuevo" class="btn btn-success">➕ Nuevo Curso</a>
+                <a href="/docentes/nuevo" class="btn btn-info">➕ Nuevo Docente</a>
+                <a href="/alumnos/nuevo" class="btn btn-primary">➕ Nuevo Alumno</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

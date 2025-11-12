@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditorías - CRUD Spring Boot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3a 50%, #0d1b2a 100%);
+            color: #00d4ff;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.03) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(125, 42, 232, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        nav {
+            background: linear-gradient(90deg, #00d4ff 0%, #0099ff 50%, #7d2ae8 100%);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            margin-top: 30px;
+        }
+
+        h2 {
+            background: linear-gradient(135deg, #ffb700 0%, #ff006e 50%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        table {
+            background: rgba(10, 14, 39, 0.7);
+            border-collapse: collapse;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+
+        table th {
+            background-color: #000;
+            color: #ffb700;
+            font-weight: bold;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 12px;
+            text-align: center;
+        }
+
+        table td {
+            color: #00d4ff;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 10px;
+        }
+
+        table tbody tr:hover {
+            background-color: rgba(0, 212, 255, 0.1);
+            box-shadow: inset 0 0 10px rgba(0, 212, 255, 0.1);
+        }
+
+        .badge {
+            font-size: 0.9rem;
+            padding: 6px 12px;
+        }
+
+        .badge-guardar {
+            background-color: #00ff88;
+            color: #000;
+        }
+
+        .badge-actualizar {
+            background-color: #00d4ff;
+            color: #000;
+        }
+
+        .badge-eliminar {
+            background-color: #ff006e;
+            color: #fff;
+        }
+
+        .btn-filtro {
+            margin-right: 10px;
+            margin-bottom: 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-filtro:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            color: #000;
+            border: none;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff006e, #ff4d7d);
+            border: none;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00ff88, #00d4ff);
+            color: #000;
+            border: none;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ffb700, #ff006e);
+            color: #fff;
+            border: none;
+        }
+
+        .alert {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid #00d4ff;
+            color: #00d4ff;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px solid #00d4ff;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+
+        .stat-card h5 {
+            color: #ffb700;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .number {
+            font-size: 2rem;
+            color: #00ff88;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">🔐 AUDITORÍAS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/cursos">Cursos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/docentes">Docentes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/alumnos">Alumnos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/auditorias">Auditorías</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>📋 Registro de Auditorías</h2>
+
+        <div class="btn-group btn-group-lg" role="group" style="margin-bottom: 20px;">
+            <a href="/auditorias" class="btn btn-filtro btn-info">🔍 Todas</a>
+            <a href="/auditorias/cursos" class="btn btn-filtro btn-warning">📚 Cursos</a>
+            <a href="/auditorias/docentes" class="btn btn-filtro btn-warning">👨‍🏫 Docentes</a>
+            <a href="/auditorias/alumnos" class="btn btn-filtro btn-warning">👨‍🎓 Alumnos</a>
+        </div>
+
+        <div th:if="${auditorias.isEmpty()}" class="alert alert-info">
+            ℹ️ No hay registros de auditoría disponibles.
+        </div>
+
+        <div th:if="${!auditorias.isEmpty()}">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>ENTIDAD</th>
+                            <th>ID RECURSO</th>
+                            <th>OPERACIÓN</th>
+                            <th>USUARIO</th>
+                            <th>FECHA Y HORA</th>
+                            <th>TRANSACCIÓN</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="auditoria : ${auditorias}">
+                            <td th:text="${auditoria.id}">-</td>
+                            <td th:text="${auditoria.entidad}">-</td>
+                            <td th:text="${auditoria.idRecurso}">-</td>
+                            <td>
+                                <span th:if="${auditoria.operacion == 'GUARDAR'}" class="badge badge-guardar" th:text="${auditoria.operacion}"></span>
+                                <span th:if="${auditoria.operacion == 'ACTUALIZAR'}" class="badge badge-actualizar" th:text="${auditoria.operacion}"></span>
+                                <span th:if="${auditoria.operacion == 'ELIMINAR'}" class="badge badge-eliminar" th:text="${auditoria.operacion}"></span>
+                            </td>
+                            <td th:text="${auditoria.usuario}">-</td>
+                            <td th:text="${#temporals.format(auditoria.fechaHora, 'dd/MM/yyyy HH:mm:ss')}">-</td>
+                            <td style="font-size: 0.8rem; color: #7d2ae8;" th:text="${#strings.abbreviate(auditoria.transaccionId, 15)}">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <a href="/" class="btn btn-lg btn-success">🏠 Volver al Inicio</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
